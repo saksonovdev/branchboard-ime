@@ -1,81 +1,41 @@
-name: 🐛 Bug Report
-description: Create a report to help FlorisBoard improve
-labels:
-  - "bug"
+name: Bug report
+description: Report unexpected behavior in BranchBoard.
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for your help in making FlorisBoard better!
-        Guide to a good bug-report:
-        • Please search existing bug/crash reports reports to avoid creating duplicates.
-        • Give your bug report a good name (no generics like "Error" or "Crash"), so others can easily identify the topic of your issue.
-        • Describe the bug in a short but concise way.
-        • If you have a screenshot or screen recording of the bug, link them at the end of this issue.
-        • Also make sure to fill out the environment information. This info is valuable when trying to fix your described bug.
-        • Always test if the bug is present in the [latest preview version](https://github.com/florisboard/florisboard/releases).
-  - type: textarea
-    id: description
+        Search [existing reports](https://github.com/saksonovdev/branchboard-ime/issues?q=is%3Aissue) first.
+        Use sample text and remove private information from screenshots and logs.
+  - type: input
+    id: version
     attributes:
-      label: Short description
-      description: Describe the bug in a short but concise way.
+      label: BranchBoard version or commit
+      description: Copy the version from About. Include the build variant.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Android version, device model and keyboard layout
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: Steps to reproduce
-      value: |
-        1. Go to '…'
-        2. Click on '…'
-        3. Scroll down to '…'
-        4. See error
+      description: Include the relevant settings and a short example.
     validations:
       required: true
-  - type: input
-    id: florisversion
+  - type: textarea
+    id: expected
     attributes:
-      label: FlorisBoard Version
-      placeholder: e.g. 0.X.X
+      label: What did you expect?
     validations:
       required: true
-  - type: dropdown
-    id: installsource
+  - type: textarea
+    id: actual
     attributes:
-      label: Install Source
-      options:
-        - Google PlayStore
-        - F-Droid (F-Droid Main)
-        - F-Droid (IzzyOnDroid)
-        - GitHub
+      label: What happened instead?
     validations:
       required: true
-  - type: input
-    id: device
-    attributes:
-      label: Device
-      placeholder: e.g. OnePlus 7T
-    validations:
-      required: true
-  - type: input
-    id: androidversion
-    attributes:
-      label: Android
-      placeholder: e.g. 10, Stock
-    validations:
-      required: true
-  - type: checkboxes
-    id: checklist
-    attributes:
-      label: "Checklist"
-      options:
-        - label: "I made sure that there are *no existing issues* - [open](https://github.com/florisboard/florisboard/issues) or [closed](https://github.com/florisboard/florisboard/issues?q=is%3Aissue+is%3Aclosed) - which I could contribute my information to."
-          required: true
-        - label: "I made sure that the bug is present in the [latest preview version](https://github.com/florisboard/florisboard/releases)."
-          required: true
-        - label: "I have read and understood the [contribution guidelines](https://github.com/florisboard/florisboard/blob/main/CONTRIBUTING.md)."
-          required: true
-        - label: "I have read and understood the [AI policy](https://github.com/florisboard/florisboard/blob/main/AI_POLICY.md)."
-          required: true
-        - label: "I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise."
-          required: true

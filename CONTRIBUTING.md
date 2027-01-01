@@ -1,76 +1,70 @@
-# Contribution guidelines
+# Contributing to BranchBoard
 
-Thanks for considering contributing to FlorisBoard!
+Send issues and pull requests to
+[saksonovdev/branchboard-ime](https://github.com/saksonovdev/branchboard-ime).
+Please write in English, follow the [code of conduct](CODE_OF_CONDUCT.md) and
+respect the licenses of the code and assets you submit.
+[AI-assisted work is welcome](AI_POLICY.md). The same checks apply to everyone.
 
-There are several ways to contribute to FlorisBoard. This document provides some general guidelines for each type of contribution.
+## Report a problem
 
-The FlorisBoard community is international, as such we require all contributions, including issues, pull requests, and participation in the Matrix chat to be in English, follow the [code of conduct](https://github.com/florisboard/florisboard/blob/main/CODE_OF_CONDUCT.md), and adhere to our current [AI Policy](https://github.com/florisboard/florisboard/blob/main/AI_POLICY.md). Contributions not adhering to these requirements will be dismissed. Thanks for making the FlorisBoard community an inclusive and safe space for everyone!
+1. Search [existing issues](https://github.com/saksonovdev/branchboard-ime/issues?q=is%3Aissue)
+   for the same behavior, including closed issues.
+2. Choose a [bug report](https://github.com/saksonovdev/branchboard-ime/issues/new?template=bug_report.yml),
+   [crash report](https://github.com/saksonovdev/branchboard-ime/issues/new?template=crash_report.yml)
+   or [feature request](https://github.com/saksonovdev/branchboard-ime/issues/new?template=feature_request.yml).
+3. Give a minimal example. For a bug, include the build from **About**,
+   your Android version, the layout and the expected and actual results.
+   For a crash, copy the report from the crash screen and remove sensitive
+   information before sharing it.
 
-## Non-code contributions
+Use sample text in screenshots. Never include passwords, personal messages,
+clipboard history, real contact details or private files.
 
-### Translations
+## Build and test
 
-To make FlorisBoard accessible in as many languages as possible, the platform [Crowdin](https://crowdin.florisboard.org) is used to crowdsource and manage translations.  The list of languages in Crowdin covers a good range of languages, but feel free to email [florisboard@patrickgold.dev](mailto:florisboard@patrickgold.dev) to request a new language.
+Install Git, JDK 17 or 21, the Android SDK command-line tools, platform tools,
+Rust via `rustup`, and Ninja. Set `ANDROID_HOME` to your SDK directory and
+put `sdkmanager`, `adb`, `cargo` and `rustup` on your `PATH`.
+Check [SDK levels](gradle.properties) and [tool versions](gradle/tools.versions.toml)
+when updating your checkout.
 
-> [!IMPORTANT]
-> This is the only source of translations - **PRs that add/update translations are not accepted.**
+From the repository root, install the SDK components and build a debug APK:
 
-### Bug reporting
+```sh
+sdkmanager "platforms;android-37.0" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;4.1.2"
+rustup toolchain install 1.93.0
+export RUSTUP_TOOLCHAIN=1.93.0
+./gradlew :app:assembleDebug :app:testDebugUnitTest
+```
 
-Allows us to see where FlorisBoard has flaws and should be improved to maximize stability and user experience. To make this process as smooth as possible, please use the pre-made [bug report template](https://github.com/florisboard/florisboard/issues/new?template=bug_report.yml). This makes it easy for us to understand what the bug is and how to solve it.
+The native build installs Rust targets for the supported Android ABIs.
+The first build needs network access to download tools and dependencies.
+The APK is at `app/build/outputs/apk/debug/app-debug.apk`.
 
-#### Capturing error logs
+To run the device tests, connect one test device or start an emulator
+running Android 8.0 or later, then run:
 
-Logs are captured by FlorisBoard's crash handler, which gives you the ability to copy it to the clipboard and paste it in the crash report [issue template](https://github.com/florisboard/florisboard/issues/new?template=crash_report.yml). This is the preferred way to capture logs.
+```sh
+./gradlew :app:connectedDebugAndroidTest
+```
 
-Alternatively, you can also use ADB (Android Debug Bridge) to capture the error log. This is recommended for experienced users only.
+When changing keyboard setup, verify that Android lists BranchBoard and
+FlorisBoard separately. Enable both, switch between them in a text field
+and confirm that each opens its own settings.
 
-### Feature proposals
+## Submit a change
 
-Use the feature proposal [issue template](https://github.com/florisboard/florisboard/issues/new?template=feature_request.yml) to suggest a new idea or improvement for this project.
+- Discuss substantial changes in an issue before starting work.
+- Keep each pull request focused. Add tests for the behavior you change.
+- Put UI text in Android resources. Preserve placeholders such as `{app_name}`.
+  Report translation issues here so we can reproduce them in BranchBoard.
+- Include the commands you ran, Android versions you tested and any checks
+  you could not complete. For UI changes, include sanitized screenshots.
+- Select **`saksonovdev/branchboard-ime` → `main`** as the base.
+  Check both fields in GitHub before submitting.
 
-### Feedback
-
-You can [give general feedback](https://github.com/florisboard/florisboard/discussions/new?category=feedback) directly here on GitHub. This is the preferred way to give feedback, as it allows not only for me to read and respond to feedback, but for everyone in this community.
-
-## Code contributions
-
-You are always welcome to contribute new features or work on existing issues, there are a lot to choose from :) It is always best to quickly ask if someone is already working on this issue to avoid duplicate issues.
-
-> [!NOTE]
-> If you intend to implement a bigger feature please coordinate with us so we can prevent that there's a major difference in expected implementation.
-
-If you are overwhelmed by the code don't hesitate to ask for help in the [dev chat](https://matrix.to/#/#florisboard-dev:matrix.org) or the discussions tab! Some issues are also marked as good first issue, which are easy to do tasks.
-
-### System requirements for development
-
-- Desktop PC with Linux or WSL2 (Windows)
-  - MacOS and Windows without WSL2 probably works too however there's no official support
-- At least 16GB of RAM (because of Android Studio / IntelliJ)
-- The following tools must be installed:
-  - Android Studio (bundles SDK and NDK) or IntelliJ with Android and Compose plugin
-  - Java 17
-  - CMake 3.22+
-  - Clang 15+
-  - Git
-  - [Rust](https://www.rust-lang.org/tools/install)
-- Utilities (optional)
-  - Python 3.10+
-  - Bash, realpath, grep, ...
-
-> [!IMPORTANT]
-> If using IntelliJ IDEA you have to enable `Future AGP Versions` otherwise AGP 9.0.0 will not work with your IDE.
-> How to do this is described in this [comment on YouTrack](https://youtrack.jetbrains.com/issue/IDEA-348937/2024.1-Beta-missing-option-to-enable-sync-with-future-AGP-versions#focus=Comments-27-11721710.0-0)
-
-### Manual build without Android Studio
-
-If you want to manually build the project without Android Studio you must ensure that the Android SDK and NDK are properly installed on your system. Then issue
-
-```./gradlew clean && ./gradlew assembleDebug```
-
-and Gradle should take care of every build task.
-
-## Donating
-
-You can also show your support by buying me a coffee, so I can stay up all night and chase away bugs or add new cool stuff :)
-See the `Sponsors` button for available options!
+The fork retains FlorisBoard's Kotlin namespace and native bindings.
+Use `BuildConfig.APPLICATION_ID` or `context.packageName` for runtime package
+checks. A component name pairs that installation ID with the fully qualified
+Kotlin class name.

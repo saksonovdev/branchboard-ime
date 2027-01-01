@@ -1,4 +1,7 @@
-# Roadmap
+# FlorisBoard roadmap at the time of the fork
+
+This document records the plans of the [upstream project](https://github.com/florisboard/florisboard).
+For current BranchBoard work, see [BranchBoard issues](https://github.com/saksonovdev/branchboard-ime/issues).
 
 This feature roadmap intents to provide transparency to what is planned to be added to FlorisBoard in the foreseeable future. Note that there are no ETAs for any version milestones down below, experience has shown these won't hold anyway.
 

@@ -1,12 +1,15 @@
-## Description
+<!-- Check the base: saksonovdev/branchboard-ime → main. -->
 
-<!-- Meaningful description here -->
+## What changes and why
 
-## APK testing
+<!-- Describe the user-visible result and link any related BranchBoard issue. -->
 
-For each change in the pull request, a workflow is run, which produces a debug artifact APK. Go to Checks -> FlorisBoard CI -> `app-debug.apk` and download the APK. It installs under the `dev.patrickgold.florisboard.debug` namespace and will not mess with your main installation.
+## How to verify
+
+<!-- Include commands, expected results, Android versions and any checks you skipped.
+For UI changes, attach screenshots with sample data only. -->
 
 ## Checklist
 
-- [ ] I have read and understood the [contribution guidelines](https://github.com/florisboard/florisboard/blob/main/CONTRIBUTING.md).
-- [ ] I have read and understood the [AI policy](https://github.com/florisboard/florisboard/blob/main/AI_POLICY.md).
+- [ ] I reviewed the changes and followed the [contribution guide](https://github.com/saksonovdev/branchboard-ime/blob/main/CONTRIBUTING.md).
+- [ ] I preserved required credits and removed sensitive information.
