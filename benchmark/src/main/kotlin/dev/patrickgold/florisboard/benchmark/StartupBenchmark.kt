@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2022-2025 The FlorisBoard Contributors
+ * Modified for BranchBoard in 2027.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,6 +26,9 @@ import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+
+internal const val BENCHMARK_PACKAGE = "io.github.saksonovdev.branchboard.bench"
+private const val BENCHMARK_IME = "$BENCHMARK_PACKAGE/dev.patrickgold.florisboard.FlorisImeService"
 
 /**
  * Run this benchmark from Studio to see startup measurements, and captured system traces
@@ -72,15 +76,15 @@ abstract class AbstractStartupBenchmark(private val startupMode: StartupMode) {
     fun startupFullCompilation() = startup(CompilationMode.Full())
 
     private fun startup(compilationMode: CompilationMode) = benchmarkRule.measureRepeated(
-        packageName = "dev.patrickgold.florisboard",
+        packageName = BENCHMARK_PACKAGE,
         metrics = listOf(StartupTimingMetric()),
         compilationMode = compilationMode,
         iterations = 10,
         startupMode = startupMode,
         setupBlock = {
             pressHome()
-            device.executeShellCommand("ime enable dev.patrickgold.florisboard/.FlorisImeService")
-            device.executeShellCommand("ime set dev.patrickgold.florisboard/.FlorisImeService")
+            device.executeShellCommand("ime enable $BENCHMARK_IME")
+            device.executeShellCommand("ime set $BENCHMARK_IME")
         }
     ) {
         startActivityAndWait()

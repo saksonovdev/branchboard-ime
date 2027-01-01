@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for BranchBoard in 2027. -->
 <resources>
-    <item name="floris_app_name" translatable="false" type="string">FlorisBoard Debug</item>
+    <item name="floris_app_name" translatable="false" type="string">BranchBoard Debug</item>
 </resources>

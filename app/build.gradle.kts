@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2022-2026 The FlorisBoard Contributors
+ * Modified for BranchBoard in 2027.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -63,7 +64,8 @@ configure<ApplicationExtension> {
     }
 
     defaultConfig {
-        applicationId = "dev.patrickgold.florisboard"
+        // BranchBoard has its own installation ID. Keep the namespace for the existing service and JNI classes.
+        applicationId = "io.github.saksonovdev.branchboard"
         minSdk = providers.gradleProperty("projectMinSdk").get().toInt()
         targetSdk = providers.gradleProperty("projectTargetSdk").get().toInt()
         versionCode = providers.gradleProperty("projectVersionCode").get().toInt()
@@ -84,7 +86,7 @@ configure<ApplicationExtension> {
 
     bundle {
         language {
-            // We disable language split because FlorisBoard does not use
+            // We disable language split because BranchBoard does not use
             // runtime Google Play Service APIs and thus cannot dynamically
             // request to download the language resources for a specific locale.
             enableSplit = false

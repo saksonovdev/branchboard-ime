@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2021-2026 The FlorisBoard Contributors
+ * Modified for BranchBoard in 2027.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -52,6 +53,7 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisAppActivity
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.NoBackupPreferenceStore
+import dev.patrickgold.florisboard.app.ProjectLinks
 import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.app.components.LocalPreviewFieldController
 import dev.patrickgold.florisboard.lib.util.InputMethodUtils
@@ -238,13 +240,11 @@ private fun SetupLinks() {
         verticalAlignment = Alignment.Bottom,
         horizontalArrangement = Arrangement.Center,
     ) {
-        val privacyPolicyUrl = stringRes(R.string.florisboard__privacy_policy_url)
-        TextButton(onClick = { uriHandler.openUri(privacyPolicyUrl) }) {
+        TextButton(onClick = { uriHandler.openUri(ProjectLinks.privacy) }) {
             Text(text = stringRes(R.string.setup__footer__privacy_policy))
         }
         FlorisBulletSpacer()
-        val repositoryUrl = stringRes(R.string.florisboard__repo_url)
-        TextButton(onClick = { uriHandler.openUri(repositoryUrl) }) {
+        TextButton(onClick = { uriHandler.openUri(ProjectLinks.source) }) {
             Text(text = stringRes(R.string.setup__footer__source_code))
         }
     }

@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2021-2026 The FlorisBoard Contributors
+ * Modified for BranchBoard in 2027.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
+import dev.patrickgold.florisboard.app.ProjectLinks
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.enumDisplayEntriesOf
@@ -136,16 +138,10 @@ fun TypingScreen() {
                 if (isAutoSpacePunctuationEnabled) {
                     Card(modifier = Modifier.padding(8.dp)) {
                         Column(modifier = Modifier.padding(8.dp)) {
-                            Text(
-                                text = """
-                                Auto-space after punctuation is an experimental feature which may break or behave
-                                unexpectedly. If you want, please give feedback about it in below linked feedback
-                                thread. This helps a lot in improving this feature. Thanks!
-                            """.trimIndent().replace('\n', ' '),
-                            )
+                            Text(text = stringRes(R.string.pref__correction__auto_space_punctuation__feedback))
                             FlorisHyperlinkText(
-                                text = "Feedback thread (GitHub)",
-                                url = "https://github.com/florisboard/florisboard/discussions/1935",
+                                text = stringRes(R.string.crash_dialog__open_issue_tracker),
+                                url = ProjectLinks.ISSUES,
                             )
                         }
                     }

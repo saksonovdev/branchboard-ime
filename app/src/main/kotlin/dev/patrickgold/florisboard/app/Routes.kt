@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2021-2026 The FlorisBoard Contributors
+ * Modified for BranchBoard in 2027.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -37,6 +38,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import androidx.navigation.toRoute
+import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.app.devtools.AndroidLocalesScreen
 import dev.patrickgold.florisboard.app.devtools.AndroidSettingsScreen
 import dev.patrickgold.florisboard.app.devtools.DevtoolsScreen
@@ -90,7 +92,7 @@ inline fun <reified T : Any> NavGraphBuilder.composableWithDeepLink(
         "faulty class: $kClass with annotations ${kClass.annotations}"
     }
     composable<T>(
-        deepLinks = listOf(navDeepLink<T>(basePath = "ui://florisboard/${deeplink.path}")),
+        deepLinks = listOf(navDeepLink<T>(basePath = "ui://${BuildConfig.APPLICATION_ID}/${deeplink.path}")),
         content = content,
     )
 }

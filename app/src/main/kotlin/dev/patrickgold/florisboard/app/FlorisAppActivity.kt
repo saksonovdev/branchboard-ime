@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2021-2026 The FlorisBoard Contributors
+ * Modified for BranchBoard in 2027.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -42,6 +43,7 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.apptheme.FlorisAppTheme
 import dev.patrickgold.florisboard.app.ext.ExtensionImportScreenType
@@ -85,6 +87,10 @@ enum class AppTheme(
 val LocalNavController = staticCompositionLocalOf<NavController> {
     error("LocalNavController not initialized")
 }
+
+// Android can deliver a matching VIEW intent without CATEGORY_BROWSABLE.
+internal fun Intent.isBranchBoardLink() =
+    action == Intent.ACTION_VIEW && scheme == "ui" && data?.host == BuildConfig.APPLICATION_ID
 
 class FlorisAppActivity : ComponentActivity() {
     private val prefs by FlorisPreferenceStore
@@ -162,19 +168,11 @@ class FlorisAppActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
 
-        if (intent.action == Intent.ACTION_VIEW && intent.categories?.contains(Intent.CATEGORY_BROWSABLE) == true) {
-            intentToBeHandled = intent
-            return
+        intentToBeHandled = when (intent.action) {
+            Intent.ACTION_VIEW -> intent.takeIf { it.isBranchBoardLink() || it.scheme == "content" }
+            Intent.ACTION_SEND -> intent.takeIf { it.clipData != null }
+            else -> null
         }
-        if (intent.action == Intent.ACTION_VIEW && intent.data != null) {
-            intentToBeHandled = intent
-            return
-        }
-        if (intent.action == Intent.ACTION_SEND && intent.clipData != null) {
-            intentToBeHandled = intent
-            return
-        }
-        intentToBeHandled = null
     }
 
     @Composable
@@ -221,7 +219,7 @@ class FlorisAppActivity : ComponentActivity() {
         LaunchedEffect(intentToBeHandled) {
             val intent = intentToBeHandled
             if (intent != null) {
-                if (intent.action == Intent.ACTION_VIEW && intent.categories?.contains(Intent.CATEGORY_BROWSABLE) == true) {
+                if (intent.isBranchBoardLink()) {
                     navController.handleDeepLink(intent)
                 } else {
                     val uri = if (intent.action == Intent.ACTION_VIEW) {

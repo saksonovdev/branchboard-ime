@@ -1,4 +1,5 @@
 #!/usr/bin/env zsh
+# Modified for BranchBoard in 2027.
 
 cd staging/images || exit
 # Do some image magick to make the screenshots look pretty
@@ -149,8 +150,8 @@ for t in "${SHOWCASE_TEXT[@]}"; do
 done
 
 ICON_SHOWCASE_TEXT=(
-  "icon-preview.png:FlorisBoard Preview\nGet all (stable, beta and rc) updates"
-  "icon-stable.png:FlorisBoard Stable\nGet all stable updates"
+  "icon-preview.png:BranchBoard Beta"
+  "icon-stable.png:BranchBoard"
 )
 for t in "${ICON_SHOWCASE_TEXT[@]}"; do
   echo "Generating $t"
