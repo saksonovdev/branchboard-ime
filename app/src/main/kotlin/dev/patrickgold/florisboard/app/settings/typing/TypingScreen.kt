@@ -20,15 +20,12 @@ package dev.patrickgold.florisboard.app.settings.typing
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.SpaceBar
 import androidx.compose.material3.Card
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
@@ -42,14 +39,11 @@ import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.enumDisplayEntriesOf
 import dev.patrickgold.florisboard.ime.keyboard.IncognitoMode
 import dev.patrickgold.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
-import dev.patrickgold.florisboard.ime.nlp.SpellingLanguageMode
 import dev.patrickgold.florisboard.app.components.FlorisHyperlinkText
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.ListPreference
 import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
-import org.florisboard.lib.android.AndroidVersion
-import org.florisboard.lib.compose.FlorisErrorCard
 import org.florisboard.lib.compose.stringRes
 
 @Composable
@@ -84,41 +78,10 @@ fun TypingScreen() {
                 )
             }
 
-            // This card is temporary and is therefore not using a string resource (not so temporary as we thought...)
-            FlorisErrorCard(
-                modifier = Modifier.padding(top = 32.dp),
-                text = """
-                Suggestions (except system autofill) and spell checking are not available in this release.
-            """.trimIndent().replace('\n', ' '),
-            )
-
-            SegmentedListColumn(title = stringRes(R.string.pref__suggestion__title)) {
-                val countOffset = if (AndroidVersion.ATLEAST_API30_R) 1 else 0
-                val count = 3 + countOffset
-                SwitchPreference(
-                    prefs.suggestion.enabled,
-                    shapes = ListItemDefaults.segmentedShapes(0, count),
-                    title = stringRes(R.string.pref__suggestion__enabled__label),
-                    summary = stringRes(R.string.pref__suggestion__enabled__summary),
-                )
-                SwitchPreference(
-                    prefs.suggestion.blockPossiblyOffensive,
-                    shapes = ListItemDefaults.segmentedShapes(1, count),
-                    title = stringRes(R.string.pref__suggestion__block_possibly_offensive__label),
-                    summary = stringRes(R.string.pref__suggestion__block_possibly_offensive__summary),
-                    enabledIf = { prefs.suggestion.enabled isEqualTo true },
-                )
-                if (AndroidVersion.ATLEAST_API30_R) {
-                    SwitchPreference(
-                        prefs.suggestion.api30InlineSuggestionsEnabled,
-                        shapes = ListItemDefaults.segmentedShapes(2, count),
-                        title = stringRes(R.string.pref__suggestion__api30_inline_suggestions_enabled__label),
-                        summary = stringRes(R.string.pref__suggestion__api30_inline_suggestions_enabled__summary),
-                    )
-                }
+            SegmentedListColumn(title = stringRes(R.string.pref__privacy__title)) {
                 ListPreference(
                     prefs.suggestion.incognitoMode,
-                    shapes = ListItemDefaults.segmentedShapes(2 + countOffset, count),
+                    shapes = ListItemDefaults.segmentedShapes(0, 1),
                     icon = ImageVector.vectorResource(id = R.drawable.ic_incognito),
                     title = stringRes(R.string.pref__suggestion__incognito_mode__label),
                     entries = enumDisplayEntriesOf(IncognitoMode::class),
@@ -154,48 +117,6 @@ fun TypingScreen() {
                 )
             }
 
-            SegmentedListColumn(title = stringRes(R.string.pref__spelling__title)) {
-                val count = 2
-                val florisSpellCheckerEnabled = remember { mutableStateOf(false) }
-                SpellCheckerServiceSelector(florisSpellCheckerEnabled)
-                ListPreference(
-                    prefs.spelling.languageMode,
-                    shapes = ListItemDefaults.segmentedShapes(1, count),
-                    icon = Icons.Default.Language,
-                    title = stringRes(R.string.pref__spelling__language_mode__label),
-                    entries = enumDisplayEntriesOf(SpellingLanguageMode::class),
-                    enabledIf = { florisSpellCheckerEnabled.value },
-                )
-                /*
-                SwitchPreference(
-                    prefs.spelling.useContacts,
-                    icon = Icons.Default.Contacts,
-                    title = stringRes(R.string.pref__spelling__use_contacts__label),
-                    summary = stringRes(R.string.pref__spelling__use_contacts__summary),
-                    enabledIf = { florisSpellCheckerEnabled.value },
-                )
-                SwitchPreference(
-                    prefs.spelling.useUdmEntries,
-                    icon = Icons.AutoMirrored.Filled.LibraryBooks,
-                    title = stringRes(R.string.pref__spelling__use_udm_entries__label),
-                    summary = stringRes(R.string.pref__spelling__use_udm_entries__summary),
-                    enabledIf = { florisSpellCheckerEnabled.value },
-                )
-                */
-            }
-
-            /*
-            SegmentedListColumn(title = stringRes(R.string.settings__dictionary__title)) {
-                val count = 1
-                Preference(
-                    shapes = ListItemDefaults.segmentedShapes(0, count),
-                    icon = Icons.AutoMirrored.Filled.LibraryBooks,
-                    title = stringRes(R.string.settings__dictionary__title),
-                    onClick = { navController.navigate(Routes.Settings.Dictionary) },
-                    enabledIf = { false },
-                )
-            }
-            */
         }
     }
 }

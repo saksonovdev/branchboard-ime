@@ -24,7 +24,6 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.enumDisplayEntriesOf
-import dev.patrickgold.florisboard.ime.smartbar.CandidatesDisplayMode
 import dev.patrickgold.florisboard.ime.smartbar.ExtendedActionsPlacement
 import dev.patrickgold.florisboard.ime.smartbar.SmartbarLayout
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
@@ -59,18 +58,10 @@ fun SmartbarScreen() {
             }
 
             SegmentedListColumn(title = stringRes(R.string.pref__smartbar__group_layout_specific__label)) {
-                val count = 4
-                ListPreference(
-                    prefs.suggestion.displayMode,
-                    shapes = ListItemDefaults.segmentedShapes(0, count),
-                    title = stringRes(R.string.pref__suggestion__display_mode__label),
-                    entries = enumDisplayEntriesOf(CandidatesDisplayMode::class),
-                    enabledIf = { prefs.smartbar.enabled isEqualTo true },
-                    visibleIf = { prefs.smartbar.layout isNotEqualTo SmartbarLayout.ACTIONS_ONLY },
-                )
+                val count = 3
                 SwitchPreference(
                     prefs.smartbar.flipToggles,
-                    shapes = ListItemDefaults.segmentedShapes(1, count),
+                    shapes = ListItemDefaults.segmentedShapes(0, count),
                     title = stringRes(R.string.pref__smartbar__flip_toggles__label),
                     summary = stringRes(R.string.pref__smartbar__flip_toggles__summary),
                     enabledIf = { prefs.smartbar.enabled isEqualTo true },
@@ -86,15 +77,15 @@ fun SmartbarScreen() {
                 }
                 SwitchPreference(
                     prefs.smartbar.sharedActionsAutoExpandCollapse,
-                    shapes = ListItemDefaults.segmentedShapes(2, count),
+                    shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.pref__smartbar__shared_actions_auto_expand_collapse__label),
-                    summary = "[Since v0.4.1] Always enabled due to UX issues",
+                    summary = stringRes(R.string.pref__smartbar__shared_actions_auto_expand_collapse__summary_disabled),
                     enabledIf = { false },
                     visibleIf = { prefs.smartbar.layout isEqualTo SmartbarLayout.SUGGESTIONS_ACTIONS_SHARED },
                 )
                 ListPreference(
                     listPref = prefs.smartbar.extendedActionsPlacement,
-                    shapes = ListItemDefaults.segmentedShapes(3, count),
+                    shapes = ListItemDefaults.segmentedShapes(2, count),
                     title = stringRes(R.string.pref__smartbar__extended_actions_placement__label),
                     entries = enumDisplayEntriesOf(ExtendedActionsPlacement::class),
                     enabledIf = { prefs.smartbar.enabled isEqualTo true },

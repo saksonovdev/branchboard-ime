@@ -38,8 +38,22 @@ jobs:
           distribution: temurin
       - name: Set up CMake and Ninja
         uses: lukka/get-cmake@v4.0.2
-      - name: Build with Gradle
-        run: ./gradlew clean assembleDebug
+      - name: Build debug APK
+        run: ./gradlew clean :app:assembleDebug
+      - name: Run unit tests and compile instrumentation tests
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebugAndroidTest
+      - name: Run Android lint
+        run: ./gradlew :app:lintDebug
+      - name: Verify no Internet permission
+        run: |
+          set -euo pipefail
+          AAPT2="$(find "${ANDROID_HOME}" -type f -name aapt2 | sort -V | tail -n 1)"
+          test -n "${AAPT2}"
+          "${AAPT2}" dump permissions app/build/outputs/apk/debug/app-debug.apk
+          if "${AAPT2}" dump permissions app/build/outputs/apk/debug/app-debug.apk | grep -q "android.permission.INTERNET"; then
+            echo "Unexpected android.permission.INTERNET in debug APK" >&2
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug.apk

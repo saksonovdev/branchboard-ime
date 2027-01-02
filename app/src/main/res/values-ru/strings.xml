@@ -430,9 +430,11 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Поменять местами переключатели строки действий</string>
     <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Автосворачивание/разворачивание</string>
     <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Автоматическое разворачивание/сворачивание основной строки действия в зависимости от текущего состояния</string>
+    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary_disabled" comment="Preference summary">Всегда включено из-за проблем с удобством использования</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Размещение ряда действий</string>
     <!-- Typing strings -->
     <string name="settings__typing__title" comment="Title of Typing screen">Набор текста</string>
+    <string name="pref__privacy__title" comment="Title of privacy preference group">Конфиденциальность</string>
     <string name="pref__suggestion__title" comment="Preference group title">Подсказки</string>
     <string name="pref__suggestion__enabled__label" comment="Preference title">Показывать предложения</string>
     <string name="pref__suggestion__enabled__summary" comment="Preference summary">Предлагать подсказки при наборе текста</string>
@@ -1034,37 +1036,37 @@
     <string name="enum__utility_key_action__dynamic_switch_language_emojis" comment="Enum value label">Динамическое: переключиться на эмодзи / переключить язык</string>
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
-    <plurals name="unit__hours__written">
+    <plurals name="unit__hours__written" tools:ignore="ImpliedQuantity">
         <item quantity="one">{v} час</item>
         <item quantity="few">{v} часа</item>
         <item quantity="many">{v} часов</item>
         <item quantity="other">{v} часов</item>
     </plurals>
-    <plurals name="unit__minutes__written">
+    <plurals name="unit__minutes__written" tools:ignore="ImpliedQuantity">
         <item quantity="one">{v} минута</item>
         <item quantity="few">{v} минуты</item>
         <item quantity="many">{v} минут</item>
         <item quantity="other">{v} минут</item>
     </plurals>
-    <plurals name="unit__seconds__written">
+    <plurals name="unit__seconds__written" tools:ignore="ImpliedQuantity">
         <item quantity="one">{v} секунда</item>
         <item quantity="few">{v} секунды</item>
         <item quantity="many">{v} секунд</item>
         <item quantity="other">{v} секунд</item>
     </plurals>
-    <plurals name="unit__items__written">
+    <plurals name="unit__items__written" tools:ignore="ImpliedQuantity">
         <item quantity="one">{v} элемент</item>
         <item quantity="few">{v} элемента</item>
         <item quantity="many">{v} элементов</item>
         <item quantity="other">{v} элементов</item>
     </plurals>
-    <plurals name="unit__characters__written">
+    <plurals name="unit__characters__written" tools:ignore="ImpliedQuantity">
         <item quantity="one">{v} символ</item>
         <item quantity="few">{v} символа</item>
         <item quantity="many">{v} символов</item>
         <item quantity="other">{v} символов</item>
     </plurals>
-    <plurals name="unit__candidates__written">
+    <plurals name="unit__candidates__written" tools:ignore="ImpliedQuantity">
         <item quantity="one">{v} предложение</item>
         <item quantity="few">{v} предложения</item>
         <item quantity="many">{v} предложений</item>
