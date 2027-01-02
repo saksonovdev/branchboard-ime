@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2021-2026 The FlorisBoard Contributors
+ * Modified for BranchBoard in 2027.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.LocalNavController
+import dev.patrickgold.florisboard.app.ProjectLinks
 import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
@@ -75,7 +77,7 @@ fun AboutScreen() {
                 FlorisCanvasIcon(
                     modifier = Modifier.requiredSize(64.dp),
                     iconId = R.mipmap.floris_app_icon,
-                    contentDescription = "FlorisBoard app icon",
+                    contentDescription = stringRes(R.string.about__app_icon_content_description),
                 )
                 Text(
                     text = stringRes(R.string.floris_app_name),
@@ -104,34 +106,22 @@ fun AboutScreen() {
                     title = stringRes(R.string.about__version__title),
                     summary = appVersion,
                 )
-                val changelogUrl = when {
-                    BuildConfig.DEBUG -> stringRes(
-                        R.string.florisboard__commit_by_hash_url,
-                        "hash" to BuildConfig.BUILD_COMMIT_HASH,
-                    )
-                    else -> stringRes(
-                        R.string.florisboard__changelog_url,
-                        "version" to BuildConfig.VERSION_NAME,
-                    )
-                }
                 Preference(
-                    onClick = { uriHandler.openUri(changelogUrl) },
+                    onClick = { uriHandler.openUri(ProjectLinks.changes) },
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     icon = Icons.Default.History,
                     title = stringRes(R.string.about__changelog__title),
                     summary = stringRes(R.string.about__changelog__summary),
                 )
-                val repoUrl = stringRes(R.string.florisboard__repo_url)
                 Preference(
-                    onClick = { uriHandler.openUri(repoUrl) },
+                    onClick = { uriHandler.openUri(ProjectLinks.REPOSITORY) },
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     icon = Icons.Default.Code,
                     title = stringRes(R.string.about__repository__title),
                     summary = stringRes(R.string.about__repository__summary),
                 )
-                val privacyPolicyUrl = stringRes(R.string.florisboard__privacy_policy_url)
                 Preference(
-                    onClick = { uriHandler.openUri(privacyPolicyUrl) },
+                    onClick = { uriHandler.openUri(ProjectLinks.privacy) },
                     shapes = ListItemDefaults.segmentedShapes(3, count),
                     icon = Icons.Outlined.Policy,
                     title = stringRes(R.string.about__privacy_policy__title),

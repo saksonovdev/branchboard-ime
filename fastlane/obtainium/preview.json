@@ -1,7 +1,7 @@
 {
-  "id": "dev.patrickgold.florisboard.beta",
-  "url": "https://github.com/florisboard/florisboard",
-  "author": "florisboard",
-  "name": "FlorisBoard Preview",
+  "id": "io.github.saksonovdev.branchboard.beta",
+  "url": "https://github.com/saksonovdev/branchboard-ime",
+  "author": "saksonovdev",
+  "name": "BranchBoard Beta",
   "additionalSettings": "{\"includePrereleases\":true,\"fallbackToOlderReleases\":true,\"apkFilterRegEx\":\"preview\"}"
 }

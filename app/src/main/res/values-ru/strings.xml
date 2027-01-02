@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for BranchBoard in 2027. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">FlorisBoard</string>
     <string name="key__phone_pause" comment="Label for the Pause key in the telephone keyboard layout">Пауза</string>
     <string name="key__phone_wait" comment="Label for the Wait key in the telephone keyboard layout">Ожидание</string>
     <string name="key_popup__threedots_alt" comment="Content description for the three-dots icon in a key popup">Значок троеточия. Если отображается, показывает, что можно использовать больше знаков при долгом нажатии.</string>
@@ -114,9 +114,9 @@
     <string name="settings__help" comment="General label for help buttons in Settings">Помощь</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">По умолчанию</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">Как в системе</string>
-    <string name="settings__home__title" comment="Title of the Home screen">Приветствуем в {app_name}</string>
-    <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when FlorisBoard is not enabled in the system">FlorisBoard не включена в системе и поэтому не будет доступна в качестве метода ввода. Нажмите здесь, чтобы исправить эту проблему.</string>
-    <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when FlorisBoard is not selected as the default keyboard">FlorisBoard не выбрана в качестве метода ввода по умолчанию. Нажмите здесь, чтобы исправить эту проблему.</string>
+    <string name="settings__home__title" comment="Title of the Home screen">{app_name}</string>
+    <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when BranchBoard is not enabled in the system">{app_name} не включена в системе и поэтому не будет доступна в качестве метода ввода. Нажмите здесь, чтобы исправить эту проблему.</string>
+    <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when BranchBoard is not selected as the default keyboard">{app_name} не выбрана в качестве метода ввода по умолчанию. Нажмите здесь, чтобы исправить эту проблему.</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Языки и раскладки</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Подписи к языкам</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Отображать надписи на клавиатуре на языке подтипов</string>
@@ -163,7 +163,7 @@
     <string name="pref__theme__theme_accent_color__label" comment="Label of accent color preference in Theme">        Цвет акцента (для тем Material You)
     </string>
     <string name="settings__theme_manager__title_manage" comment="Title of the theme manager screen for managing installed and custom themes">Установленные темы</string>
-    <string name="pref__theme__source_assets" comment="Label for the theme source field">Наборы приложений FlorisBoard</string>
+    <string name="pref__theme__source_assets" comment="Label for the theme source field">Наборы приложений BranchBoard</string>
     <string name="pref__theme__source_internal" comment="Label for the theme source field">Внутреннее хранилище</string>
     <string name="pref__theme__source_external" comment="Label for the theme source field">Внешний источник</string>
     <string name="settings__theme_manager__title_day" comment="Title of the theme manager screen for day theme selection">Выбрать светлую тему</string>
@@ -445,6 +445,8 @@
     <string name="pref__correction__auto_capitalization__summary" comment="Preference summary">Использовать заглавные буквы в зависимости от текущего контекста ввода</string>
     <string name="pref__correction__auto_space_punctuation__label" comment="Preference title">Пробел после знаков препинания</string>
     <string name="pref__correction__auto_space_punctuation__summary" comment="Preference summary">Автоматически вставлять пробел после знака препинания</string>
+    <string name="pref__correction__auto_space_punctuation__feedback">Автоматическая расстановка пробелов пока работает в тестовом режиме. Если пробел появился не там, где нужно, приведите короткий пример в разделе Issues проекта BranchBoard.</string>
+    <string name="pref__correction__auto_space_punctuation__feedback_link">Открыть задачи BranchBoard (GitHub)</string>
     <string name="pref__correction__remember_caps_lock_state__label" comment="Preference title">Запоминать состояние Caps Lock</string>
     <string name="pref__correction__remember_caps_lock_state__summary" comment="Preference summary">Caps Lock будет оставаться при переходе на другое текстовое поле</string>
     <string name="pref__correction__double_space_period__label" comment="Preference title">Замена двойного пробела</string>
@@ -526,7 +528,7 @@
     <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Всегда включено на Android 10+ из-за системных ограничений</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">О приложении</string>
-    <string name="about__app_icon_content_description" comment="Content description of app icon in About">Значок приложения FlorisBoard</string>
+    <string name="about__app_icon_content_description" comment="Content description of app icon in About">Значок приложения {app_name}</string>
     <string name="about__view_licenses" comment="Label of View licenses button in About">Лицензии открытого ПО</string>
     <string name="about__view_privacy_policy" comment="Label of View privacy policy button in About">Конфиденциальность</string>
     <string name="about__view_source_code" comment="Label of View source code button in About">Исходный код</string>
@@ -537,36 +539,43 @@
     <string name="about__changelog__title" comment="Preference title">История изменений</string>
     <string name="about__changelog__summary" comment="Preference summary">Что нового</string>
     <string name="about__repository__title" comment="Preference title">Репозиторий (GitHub)</string>
-    <string name="about__repository__summary" comment="Preference summary">Исходный код, обсуждения, проблемы и информация</string>
+    <string name="about__repository__summary" comment="Preference summary">Исходный код, задачи и предложенные изменения</string>
     <string name="about__privacy_policy__title" comment="Preference title">Конфиденциальность</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">Политика конфиденциальности этого проекта</string>
     <string name="about__project_license__title" comment="Preference title">Лицензия проекта</string>
-    <string name="about__project_license__summary" comment="Preference summary">FlorisBoard выпускается под лицензией {license_name}</string>
+    <string name="about__project_license__summary" comment="Preference summary">{app_name} выпускается под лицензией {license_name}</string>
     <string name="about__project_license__error_license_text_failed" comment="Error text for license text loading failure">Ошибка: невозможно загрузить текст лицензии.\n-&gt; Причина: {error_message}</string>
     <string name="about__project_license__error_reason_asset_manager_null" comment="Error text if asset manager is null">Ссылка на диспетчер активов не определена</string>
     <string name="about__third_party_licenses__title" comment="Preference title">Лицензии третьих сторон</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Лицензии сторонних библиотек, используемых в данном приложении</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Добро пожаловать!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Спасибо за установку {app_name}! Это краткое руководство проведёт вас через необходимые шаги для использования {app_name} на вашем устройстве.</string>
+    <string name="setup__welcome__title">{app_name}</string>
+    <string name="setup__welcome__summary">Чтобы начать печатать, включите клавиатуру в настройках Android и выберите её для ввода.</string>
+    <string name="setup__welcome__get_started_btn">Начать</string>
+    <string name="setup__welcome__restore_btn">Восстановить из копии</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Конфиденциальность</string>
-    <string name="setup__footer__repository" comment="Repository label for URL">Исходный код</string>
+    <string name="setup__footer__source_code" comment="Source code label for URL">Исходный код</string>
     <string name="setup__enable_ime__title">Включите {app_name}</string>
+    <string name="setup__enable_ime__summary">Откройте настройки Android и включите переключатель рядом с названием клавиатуры.</string>
     <string name="setup__enable_ime__description">Android требует, чтобы каждая пользовательская клавиатура была включена отдельно, прежде чем вы сможете её использовать. Откройте системные <i>Настройки языка и ввода</i> и там включите \"{app_name}\".</string>
     <string name="setup__enable_ime__open_settings_btn">Открыть системные настройки</string>
     <string name="setup__select_ime__title">Выберите {app_name}</string>
+    <string name="setup__select_ime__summary">Нажмите кнопку ниже и выберите клавиатуру в списке способов ввода.</string>
     <string name="setup__select_ime__description">{app_name} активирована. Чтобы ею пользоваться, переключитесь на {app_name} в окне способа ввода!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Переключить клавиатуру</string>
     <string name="setup__grant_notification_permission__title">Разрешить уведомления об ошибках</string>
-    <string name="setup__grant_notification_permission__description">Начиная с Android 13, приложения должны
-        запрашивать разрешение для отправки уведомлений. Florisboard будет использовать это только для отправки отчёта о сбое при вылете приложения.
-        Данное разрешение всегда можно отозвать в настройках устройства.
-    </string>
+    <string name="setup__grant_notification_permission__summary">После сбоя вы сможете открыть отчёт из уведомления.</string>
+    <string name="setup__grant_notification_permission__description">Начиная с Android 13, для уведомлений требуется разрешение. {app_name} использует его только при сбоях. Вы сами решаете, делиться ли отчётом. Разрешение можно отозвать в настройках Android.</string>
     <string name="setup__grant_notification_permission__btn">Предоставить разрешение</string>
+    <string name="setup__grant_notification_permission__skip_btn">Пропустить</string>
     <string name="setup__finish_up__title">Готово</string>
+    <string name="setup__finish_up__summary">Теперь можно печатать. В настройках можно выбрать языки, раскладки и тему клавиатуры.</string>
     <string name="setup__finish_up__description_p1">Клавиатура {app_name} активирована и готова к дальнейшей настройке.</string>
     <string name="setup__finish_up__description_p2">Если столкнетесь с какими-либо трудностями, ошибками, сбоями или просто захотите предложить идею, загляните в репозиторий проекта в разделе «О программе»!</string>
     <string name="setup__finish_up__finish_btn">Перейти к настройке</string>
+    <string name="setup__info__label">Подробнее</string>
+    <string name="setup__info__got_it">Понятно</string>
+    <string name="setup__step_required_hint__label">Этот шаг нужен для работы {app_name}. Следующий откроется автоматически.</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">Физическая клавиатура</string>
     <string name="physical_keyboard__system_settings__title">Настройки системной физической клавиатуры</string>
@@ -606,18 +615,18 @@
     <string name="backup_and_restore__restore__success">Данные восстановлены!</string>
     <string name="backup_and_restore__restore__failure">Невозможно восстановить данные: {error_message}</string>
     <!-- Crash Dialog strings -->
-    <string name="crash_dialog__title" comment="Title of crash dialog">Сообщение об ошибке FlorisBoard</string>
-    <string name="crash_dialog__description" comment="Description of crash dialog">Извините за неудобства, но в FlorisBoard произошёл сбой из-за непредвиденной ошибки.</string>
-    <string name="crash_dialog__report_instructions" comment="Issue tracker report instructions for the crash dialog. The %s placeholder is the name of the crash report template and always in English/LTR.">Если хотите сообщить об этой ошибке, сначала проверьте трекер проблем на GitHub, не сообщалось ли уже о вашем сбое.\nЕсли нет, скопируйте сгенерированный журнал ошибки и откройте новую проблему. Используйте шаблон \"%s\" и заполните описание, шаги для воспроизведения ошибки и вставьте сгенерированный журнал в конце. Это поможет сделать FlorisBoard лучше и стабильнее для всех. Спасибо!</string>
+    <string name="crash_dialog__title" comment="Title of crash dialog">Сообщение об ошибке BranchBoard</string>
+    <string name="crash_dialog__description" comment="Description of crash dialog">Извините за неудобства, но в BranchBoard произошёл сбой из-за непредвиденной ошибки.</string>
+    <string name="crash_dialog__report_instructions" comment="Issue tracker report instructions for the crash dialog. The %s placeholder is the name of the crash report template and always in English/LTR.">Проверьте, есть ли такой отчёт в разделе Issues проекта BranchBoard на GitHub. Если нет, выберите шаблон «%s» и опишите, как повторить сбой.\nОтчёт будет виден всем. Перед публикацией удалите из журнала личные данные и содержимое буфера обмена.</string>
     <string name="crash_dialog__copy_to_clipboard" comment="Label of Copy to clipboard button in crash dialog">Копировать в системный буфер обмена</string>
     <string name="crash_dialog__copy_to_clipboard_success" comment="Label of Copy to clipboard success message in crash dialog">Скопировано в системный буфер обмена</string>
     <string name="crash_dialog__copy_to_clipboard_failure" comment="Label of Copy to clipboard failure message in crash dialog">Невозможно скопировать в системный буфер обмена: компонент менеджера буфера обмена не найден</string>
     <string name="crash_dialog__open_issue_tracker" comment="Label of Open issue tracker button in crash dialog">Открыть трекер проблем (GitHub)</string>
     <string name="crash_dialog__close" comment="Label of Close button in crash dialog">Закрыть</string>
-    <string name="crash_notification_channel__title" comment="Title of crash notification channel">Отчёты об ошибках FlorisBoard</string>
-    <string name="crash_once_notification__title" comment="Title of the notification for a single crash">FlorisBoard перестал работать…</string>
+    <string name="crash_notification_channel__title" comment="Title of crash notification channel">Отчёты об ошибках BranchBoard</string>
+    <string name="crash_once_notification__title" comment="Title of the notification for a single crash">BranchBoard перестал работать…</string>
     <string name="crash_once_notification__body" comment="Body of the notification for a single crash">Нажмите для подробностей</string>
-    <string name="crash_multiple_notification__title" comment="Title of the notification for consecutive crashes">Кажется, FlorisBoard постоянно перестаёт работать…</string>
+    <string name="crash_multiple_notification__title" comment="Title of the notification for consecutive crashes">Кажется, BranchBoard постоянно перестаёт работать…</string>
     <string name="crash_multiple_notification__body" comment="Body of the notification for consecutive crashes">Возвращение к предыдущей клавиатуре, чтобы остановить бесконечный цикл сбоя. Нажмите, чтобы просмотреть детали об ошибке.</string>
     <!-- Clipboard strings -->
     <string name="clipboard__header_title">Буфер обмена</string>
@@ -755,7 +764,7 @@
     <string name="ext__export__failure">Ошибка экспорта расширения: {error_message}</string>
     <string name="ext__import__success">Расширение успешно импортировано!</string>
     <string name="ext__import__failure">Ошибка импорта расширения: {error_message}</string>
-    <string name="ext__import__ext_any" comment="Title of Importer screen for import of any supported FlorisBoard extension">Импорт расширения</string>
+    <string name="ext__import__ext_any" comment="Title of Importer screen for import of any supported BranchBoard extension">Импорт расширения</string>
     <string name="ext__import__ext_keyboard" comment="Title of Importer screen for keyboard extension import">Импорт расширения клавиатуры</string>
     <string name="ext__import__ext_theme" comment="Title of Importer screen for theme extension import">Импорт расширения темы</string>
     <string name="ext__import__ext_languagepack" comment="Title of Importer screen for language pack extension import">Импорт расширения языкового пакета</string>

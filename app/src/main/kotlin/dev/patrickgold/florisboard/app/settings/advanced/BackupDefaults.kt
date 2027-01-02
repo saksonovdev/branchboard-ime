@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026 The FlorisBoard Contributors
+ * Modified for BranchBoard in 2027.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +27,7 @@ object BackupDefaults {
     const val CLIPBOARD_VIDEO_JSON_NAME = "clipboard_video.json"
     const val FILES_DIR = "files"
 
-    const val PACKAGE_NAME_PREFIX = "dev.patrickgold.florisboard"
+    const val PACKAGE_NAME_PREFIX = "io.github.saksonovdev.branchboard"
 
     const val RESTORE_MIN_VERSION_CODE = 64
     const val ARCHIVE_FILE_NAME = "backup.zip"

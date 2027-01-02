@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2020-2025 The FlorisBoard Contributors
+ * Modified for BranchBoard in 2027.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,7 +33,7 @@ import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import org.florisboard.lib.android.stringRes
+import dev.patrickgold.florisboard.app.ProjectLinks
 import dev.patrickgold.florisboard.lib.devtools.Devtools
 import dev.patrickgold.florisboard.lib.devtools.LogTopic
 import dev.patrickgold.florisboard.lib.devtools.flogWarning
@@ -72,20 +73,10 @@ class CrashDialogActivity : ComponentActivity() {
         setActionBar(toolbar)
 
         stacktraces = CrashUtility.getUnhandledStacktraces(this)
-        val versionName = buildString {
-            append("[")
-            append(BuildConfig.VERSION_NAME)
-            append("](")
-            if (BuildConfig.DEBUG) {
-                append(stringRes(R.string.florisboard__commit_by_hash_url, "hash" to BuildConfig.BUILD_COMMIT_HASH))
-            } else {
-                append(stringRes(R.string.florisboard__changelog_url, "version" to BuildConfig.VERSION_NAME))
-            }
-            append(")")
-        }
+        val versionName = "[${BuildConfig.VERSION_NAME}](${ProjectLinks.source})"
         errorReport.apply {
             appendLine("#### Environment information")
-            appendLine("- FlorisBoard $versionName (${BuildConfig.VERSION_CODE})")
+            appendLine("- ${getString(R.string.floris_app_name)} $versionName (${BuildConfig.VERSION_CODE})")
             appendLine("- Device: ${Devtools.getDeviceName()}")
             appendLine("- Android: ${Devtools.getAndroidVersion()}")
             appendLine()
@@ -127,7 +118,7 @@ class CrashDialogActivity : ComponentActivity() {
         openBugReportForm.setOnClickListener {
             val browserIntent = Intent(
                 Intent.ACTION_VIEW,
-                Uri.parse(resources.getString(R.string.florisboard__issue_tracker_url))
+                Uri.parse(ProjectLinks.ISSUES)
             )
             startActivity(browserIntent)
         }
