@@ -427,7 +427,7 @@
     <string name="about__changelog__title" comment="Preference title">سِجل التغييرات</string>
     <string name="about__changelog__summary" comment="Preference summary">مالجديد</string>
     <string name="about__repository__title" comment="Preference title">المستودع(چيتهب)</string>
-    <string name="about__repository__summary" comment="Preference summary">الكود المصدري, المناقشات, الاخطاء والمعلومات</string>
+    <string name="about__repository__summary" comment="Preference summary">الكود المصدري, الاخطاء والمعلومات</string>
     <string name="about__privacy_policy__title" comment="Preference title">سياسة الخصوصية</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">سياسة الخصوصية لهذا المشروع</string>
     <string name="about__project_license__title" comment="Preference title">رخصة المشروع</string>

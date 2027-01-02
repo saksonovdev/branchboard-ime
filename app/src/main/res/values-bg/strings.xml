@@ -542,7 +542,7 @@
     <string name="about__changelog__title" comment="Preference title">Дневник на промените</string>
     <string name="about__changelog__summary" comment="Preference summary">Какво е новото</string>
     <string name="about__repository__title" comment="Preference title">Хранилище (GitHub)</string>
-    <string name="about__repository__summary" comment="Preference summary">Изходен код, обсъждане, дефекти и помощ</string>
+    <string name="about__repository__summary" comment="Preference summary">Изходен код, дефекти и помощ</string>
     <string name="about__privacy_policy__title" comment="Preference title">Политика за личните данни</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">Политиката за личните данни на проекта</string>
     <string name="about__project_license__title" comment="Preference title">Лиценз на проекта</string>

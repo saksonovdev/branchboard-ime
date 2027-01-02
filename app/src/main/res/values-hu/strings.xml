@@ -542,7 +542,7 @@
     <string name="about__changelog__title" comment="Preference title">Változáslista</string>
     <string name="about__changelog__summary" comment="Preference summary">Újdonságok</string>
     <string name="about__repository__title" comment="Preference title">Tároló (GitHub)</string>
-    <string name="about__repository__summary" comment="Preference summary">Forráskód, megbeszélések, hibák és információ</string>
+    <string name="about__repository__summary" comment="Preference summary">Forráskód, hibák és információ</string>
     <string name="about__privacy_policy__title" comment="Preference title">Adatvédelmi irányelvek</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">A projekt adatvédelmi irányelvei</string>
     <string name="about__project_license__title" comment="Preference title">Projekt licence</string>

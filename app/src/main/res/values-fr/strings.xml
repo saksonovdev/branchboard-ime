@@ -471,7 +471,7 @@
     <string name="about__changelog__title" comment="Preference title">Journal de modifications</string>
     <string name="about__changelog__summary" comment="Preference summary">Quoi de neuf</string>
     <string name="about__repository__title" comment="Preference title">Dépôt (GitHub)</string>
-    <string name="about__repository__summary" comment="Preference summary">Code source, discussions, problèmes et informations</string>
+    <string name="about__repository__summary" comment="Preference summary">Code source, problèmes et informations</string>
     <string name="about__privacy_policy__title" comment="Preference title">Politique de confidentialité</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">La politique de confidentialité pour ce projet</string>
     <string name="about__project_license__title" comment="Preference title">Licence du projet</string>

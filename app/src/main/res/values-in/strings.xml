@@ -528,7 +528,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="about__changelog__title" comment="Preference title">Changelog</string>
     <string name="about__changelog__summary" comment="Preference summary">Apa yang baru</string>
     <string name="about__repository__title" comment="Preference title">Repositori (GitHub)</string>
-    <string name="about__repository__summary" comment="Preference summary">Sumber kode, diskusi, masalah dan info</string>
+    <string name="about__repository__summary" comment="Preference summary">Sumber kode, masalah dan info</string>
     <string name="about__privacy_policy__title" comment="Preference title">Kebijakan privasi</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">Kebijakan privasi untuk proyek ini</string>
     <string name="about__project_license__title" comment="Preference title">Lisensi proyek</string>

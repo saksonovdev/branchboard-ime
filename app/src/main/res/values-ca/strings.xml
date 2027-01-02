@@ -446,7 +446,7 @@
     <string name="about__changelog__title" comment="Preference title">Registre de canvis</string>
     <string name="about__changelog__summary" comment="Preference summary">Novetats</string>
     <string name="about__repository__title" comment="Preference title">Repositori (GitHub)</string>
-    <string name="about__repository__summary" comment="Preference summary">Codi font, debats, incidències i informació</string>
+    <string name="about__repository__summary" comment="Preference summary">Codi font, incidències i informació</string>
     <string name="about__privacy_policy__title" comment="Preference title">Política de privacitat</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">La política de privacitat per a aquest projecte</string>
     <string name="about__project_license__title" comment="Preference title">Llicència del projecte</string>

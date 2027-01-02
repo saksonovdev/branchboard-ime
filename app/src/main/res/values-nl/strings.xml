@@ -465,7 +465,7 @@
     <string name="about__changelog__title" comment="Preference title">Wijzigingenlogboek</string>
     <string name="about__changelog__summary" comment="Preference summary">Wat is er nieuw</string>
     <string name="about__repository__title" comment="Preference title">Opslagplaats (GitHub)</string>
-    <string name="about__repository__summary" comment="Preference summary">Broncode, discussies, problemen en info</string>
+    <string name="about__repository__summary" comment="Preference summary">Broncode, problemen en info</string>
     <string name="about__privacy_policy__title" comment="Preference title">Privacybeleid</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">Het privacybeleid voor dit project</string>
     <string name="about__project_license__title" comment="Preference title">Projectlicentie</string>

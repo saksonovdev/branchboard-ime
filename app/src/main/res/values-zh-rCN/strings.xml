@@ -541,7 +541,7 @@
     <string name="about__changelog__title" comment="Preference title">更新日志</string>
     <string name="about__changelog__summary" comment="Preference summary">新版本变化</string>
     <string name="about__repository__title" comment="Preference title">源码库（GitHub）</string>
-    <string name="about__repository__summary" comment="Preference summary">源代码、讨论、问题和信息</string>
+    <string name="about__repository__summary" comment="Preference summary">源代码、问题和信息</string>
     <string name="about__privacy_policy__title" comment="Preference title">隐私政策</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">本项目的隐私政策</string>
     <string name="about__project_license__title" comment="Preference title">项目开源协议</string>

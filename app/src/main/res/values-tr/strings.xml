@@ -534,7 +534,7 @@
     <string name="about__changelog__title" comment="Preference title">Değişiklik günlüğü</string>
     <string name="about__changelog__summary" comment="Preference summary">Yenilikler</string>
     <string name="about__repository__title" comment="Preference title">Depo (GitHub)</string>
-    <string name="about__repository__summary" comment="Preference summary">Kaynak kodu, tartışmalar, sorunlar ve bilgiler</string>
+    <string name="about__repository__summary" comment="Preference summary">Kaynak kodu, sorunlar ve bilgiler</string>
     <string name="about__privacy_policy__title" comment="Preference title">Gizlilik politikası</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">Bu projenin gizlilik politikası</string>
     <string name="about__project_license__title" comment="Preference title">Proje lisansı</string>

@@ -531,7 +531,7 @@
     <string name="about__changelog__title" comment="Preference title">Alterações</string>
     <string name="about__changelog__summary" comment="Preference summary">Novidades</string>
     <string name="about__repository__title" comment="Preference title">Repositório (GitHub)</string>
-    <string name="about__repository__summary" comment="Preference summary">Código-fonte, discussões, erros e informações</string>
+    <string name="about__repository__summary" comment="Preference summary">Código-fonte, erros e informações</string>
     <string name="about__privacy_policy__title" comment="Preference title">Política de privacidade</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">A política de privacidade deste projeto</string>
     <string name="about__project_license__title" comment="Preference title">Licença</string>

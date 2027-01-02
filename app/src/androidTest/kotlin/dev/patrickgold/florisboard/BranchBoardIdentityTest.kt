@@ -37,9 +37,14 @@ class BranchBoardIdentityTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
 
     @Test
-    fun debugInstallHasItsOwnNameAndProviders() {
-        assertEquals("io.github.saksonovdev.branchboard.debug", context.packageName)
-        assertEquals("BranchBoard Debug", context.applicationInfo.loadLabel(context.packageManager).toString())
+    fun installHasItsOwnNameAndProviders() {
+        assertEquals(BuildConfig.APPLICATION_ID, context.packageName)
+        val expectedAppName = when (BuildConfig.APPLICATION_ID) {
+            "io.github.saksonovdev.branchboard.debug" -> "BranchBoard Debug"
+            "io.github.saksonovdev.branchboard.beta" -> "BranchBoard Beta"
+            else -> "BranchBoard"
+        }
+        assertEquals(expectedAppName, context.applicationInfo.loadLabel(context.packageManager).toString())
         for (type in listOf("file", "clipboard")) {
             val authority = "${context.packageName}.provider.$type"
             val provider = context.packageManager.resolveContentProvider(authority, 0)
@@ -77,6 +82,11 @@ class BranchBoardIdentityTest {
         }
         assertTrue(resolves(context.packageName))
         assertFalse(resolves("florisboard"))
-        assertFalse(resolves("io.github.saksonovdev.branchboard"))
+        listOf(
+            "io.github.saksonovdev.branchboard",
+            "io.github.saksonovdev.branchboard.beta",
+            "io.github.saksonovdev.branchboard.debug",
+            "io.github.saksonovdev.branchboard.bench",
+        ).filter { it != context.packageName }.forEach { assertFalse(resolves(it)) }
     }
 }

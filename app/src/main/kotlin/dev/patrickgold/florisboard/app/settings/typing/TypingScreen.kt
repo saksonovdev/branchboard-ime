@@ -140,7 +140,7 @@ fun TypingScreen() {
                         Column(modifier = Modifier.padding(8.dp)) {
                             Text(text = stringRes(R.string.pref__correction__auto_space_punctuation__feedback))
                             FlorisHyperlinkText(
-                                text = stringRes(R.string.crash_dialog__open_issue_tracker),
+                                text = stringRes(R.string.pref__correction__auto_space_punctuation__feedback_link),
                                 url = ProjectLinks.ISSUES,
                             )
                         }

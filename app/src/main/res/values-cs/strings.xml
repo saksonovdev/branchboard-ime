@@ -543,7 +543,7 @@
     <string name="about__changelog__title" comment="Preference title">Změny</string>
     <string name="about__changelog__summary" comment="Preference summary">Co je nového</string>
     <string name="about__repository__title" comment="Preference title">Repozitář (GitHub)</string>
-    <string name="about__repository__summary" comment="Preference summary">Zdrojový kód, diskuze, problémy a informace</string>
+    <string name="about__repository__summary" comment="Preference summary">Zdrojový kód, problémy a informace</string>
     <string name="about__privacy_policy__title" comment="Preference title">Soukromí</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">Zásady ochrany soukromí tohoto projektu</string>
     <string name="about__project_license__title" comment="Preference title">Licence projektu</string>

@@ -58,7 +58,8 @@ and confirm that each opens its own settings.
 - Discuss substantial changes in an issue before starting work.
 - Keep each pull request focused. Add tests for the behavior you change.
 - Put UI text in Android resources. Preserve placeholders such as `{app_name}`.
-  Report translation issues here so we can reproduce them in BranchBoard.
+  Translation fixes are welcome in pull requests; describe the affected screen
+  and locale.
 - Include the commands you ran, Android versions you tested and any checks
   you could not complete. For UI changes, include sanitized screenshots.
 - Select **`saksonovdev/branchboard-ime` → `main`** as the base.
