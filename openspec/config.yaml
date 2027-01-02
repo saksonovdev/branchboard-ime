@@ -1,0 +1,35 @@
+schema: spec-driven
+
+context: |
+  BranchBoard is an independently maintained Android keyboard fork of FlorisBoard,
+  based on FlorisBoard 0.6.0-alpha02 (commit 9093de6d). It keeps the inherited
+  Kotlin namespace, IME service classes and extension formats while using its
+  own Android application ID, documentation and release process.
+
+  Track work toward the first stable release through OpenSpec changes and the
+  repository backlog.md. Prefer small, verifiable requirements and tasks that
+  reflect observable keyboard, settings, privacy and release behavior.
+
+  Language: en. Keep OpenSpec structural headings and SHALL/MUST keywords in
+  English. Do not include secrets, personal data or private workspace details.
+
+rules:
+  proposal:
+    - "State the problem, expected outcome and what is explicitly out of scope for the release."
+  design:
+    - "Record concrete technical decisions, alternatives and risks that affect keyboard behavior, privacy or distribution."
+  tasks:
+    - "Make every task verifiable: state the check, test or observable result in the task description."
+    - "Keep tests and documentation with the task group that implements the behavior."
+  specs:
+    - "Describe observable behavior and testable scenarios without internal class names or implementation steps."
+
+operations:
+  apply:
+    guidance:
+      - "Do not move unfinished requirements into openspec/specs/ before implementation and verification."
+      - "Hide incomplete user-facing surfaces instead of shipping dead ends."
+  archive:
+    guidance:
+      - "Archive the change only after the first stable release checks pass and backlog.md is updated."
+      - "Verify the moved requirements in openspec/specs/ and the final diff."

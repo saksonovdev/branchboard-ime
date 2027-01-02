@@ -62,6 +62,9 @@ and confirm that each opens its own settings.
   and locale.
 - Include the commands you ran, Android versions you tested and any checks
   you could not complete. For UI changes, include sanitized screenshots.
+- Track planned and in-progress work in [backlog.md](backlog.md) and OpenSpec.
+  Update task checkboxes only after verification and run
+  `npx --yes @fission-ai/openspec@2.3.0 validate --all`.
 - Select **`saksonovdev/branchboard-ime` → `main`** as the base.
   Check both fields in GitHub before submitting.
 
