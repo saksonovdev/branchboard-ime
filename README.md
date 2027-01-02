@@ -48,6 +48,16 @@ testing and licensing rules as all other work. Disclosure is optional.
 See the [contribution guide](CONTRIBUTING.md), [AI policy](AI_POLICY.md)
 and [code of conduct](CODE_OF_CONDUCT.md).
 
+## Development tracking
+
+Progress toward the first stable release is tracked in [backlog.md](backlog.md)
+and the [OpenSpec change](openspec/changes/prepare-first-stable-release/proposal.md).
+Validate the specifications with:
+
+```sh
+npx --yes @fission-ai/openspec@2.3.0 validate --all
+```
+
 ## Credits and license
 
 BranchBoard started from [FlorisBoard commit `9093de6d`](https://github.com/florisboard/florisboard/tree/9093de6d931686152ad0570b82fe5cbde10bd8cb).
