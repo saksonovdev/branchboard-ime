@@ -91,6 +91,7 @@ object FlorisEmojiCompat {
         return instanceFlow
     }
 
+    @SuppressLint("RestrictedApi")
     private class InstanceHandler(context: Context, replaceAll: Boolean = false) {
         private val initCallback: EmojiCompat.InitCallback = object : EmojiCompat.InitCallback() {
             override fun onInitialized() {

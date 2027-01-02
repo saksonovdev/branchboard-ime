@@ -7,9 +7,12 @@ independently maintained fork of [FlorisBoard](https://github.com/florisboard/fl
 You can keep both keyboards installed and switch between them in Android.
 
 BranchBoard includes keyboard layouts, themes, gestures, emoji and clipboard
-history. Word suggestions and spell checking are still under development.
-The keyboard runs without the Android Internet permission. See [Privacy](PRIVACY.md)
-for details on storage, backups and external links.
+history. Word suggestions, spell checking and language-pack management are not
+included in the first stable release and are hidden from its settings while
+under development. Floating-window mode remains experimental and is not part
+of the documented first-stable feature set. The keyboard runs without the
+Android Internet permission. See [Privacy](PRIVACY.md) for details on storage,
+backups and external links.
 
 ## Try a development build
 
