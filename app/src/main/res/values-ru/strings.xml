@@ -614,6 +614,12 @@
     <string name="backup_and_restore__restore__mode_erase_and_overwrite">Стереть и перезаписать текущие данные</string>
     <string name="backup_and_restore__restore__success">Данные восстановлены!</string>
     <string name="backup_and_restore__restore__failure">Невозможно восстановить данные: {error_message}</string>
+    <string name="backup_and_restore__restore__select_archive_hint">Выберите .zip-архив, чтобы посмотреть, что будет восстановлено.</string>
+    <string name="backup_and_restore__restore__status_ready">Готово</string>
+    <string name="backup_and_restore__restore__status_failed">Ошибка</string>
+    <string name="backup_and_restore__restore__status_reading">Чтение резервной копии…</string>
+    <string name="backup_and_restore__restore__invalid_archive">Некорректный архив: отсутствует backup_metadata.json или файл не является ZIP-архивом. Подробности: {error_message}</string>
+    <string name="backup_and_restore__restore__no_error_message">Сообщение об ошибке отсутствует.</string>
     <!-- Crash Dialog strings -->
     <string name="crash_dialog__title" comment="Title of crash dialog">Сообщение об ошибке BranchBoard</string>
     <string name="crash_dialog__description" comment="Description of crash dialog">Извините за неудобства, но в BranchBoard произошёл сбой из-за непредвиденной ошибки.</string>
@@ -1013,6 +1019,7 @@
     <string name="enum__swipe_action__select_characters_precisely" comment="Enum value label">Точное выделение символов</string>
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Точное выделение слов</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Показать окно способа ввода</string>
+    <string name="enum__swipe_action__show_subtype_picker" comment="Enum value label">Показать выбор подтипа</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Переключиться на предыдущую клавиатуру</string>
     <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Переключиться на предыдущую раскладку</string>
     <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Переключиться на следующую раскладку</string>

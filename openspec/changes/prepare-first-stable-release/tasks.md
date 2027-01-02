@@ -9,7 +9,7 @@
 ## 2. Localization and subtype management
 
 - [ ] 2.1 Implement or hide subtype add/edit/delete/list flows in localization settings; verify adding, editing, selecting and deleting a subtype on a device/emulator.
-- [ ] 2.2 Implement or hide the language-pack manager entry and screen; verify opening it shows usable packs/actions or the entry is absent.
+- [x] 2.2 Implement or hide the language-pack manager entry and screen; verify opening it shows usable packs/actions or the entry is absent.
 - [ ] 2.3 Replace hardcoded user-facing strings in restore and other settings screens with Android resources and add fallback-safe translations; verify all shipped screens have no hardcoded UI literals and XML/placeholder validation passes.
 
 ## 3. Core input, actions and privacy
