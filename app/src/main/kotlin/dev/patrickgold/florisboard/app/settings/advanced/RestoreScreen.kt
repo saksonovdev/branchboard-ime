@@ -118,6 +118,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import okio.IOException
+import org.florisboard.lib.android.stringRes as androidStringRes
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.kotlin.tryOrNull
 import java.text.DateFormat
@@ -227,7 +228,10 @@ fun RestoreScreen(isSetup: Boolean) {
                     restoreScreenState = RestoreScreenState.Error(
                         fileName = fileName,
                         workspaceRef = workspaceRef,
-                        restoreErrorMsg = "Invalid archive: either backup_metadata.json is missing or file is not a ZIP archive. Details: ${e.message}",
+                        restoreErrorMsg = context.androidStringRes(
+                            R.string.backup_and_restore__restore__invalid_archive,
+                            "error_message" to (e.message ?: ""),
+                        ),
                     )
                 }
             }
@@ -414,7 +418,7 @@ private fun SharedTransitionScope.IdleLayout(
         )
         Spacer(Modifier.size(16.dp))
         Text(
-            text = "Select a .zip backup to preview what will be restored.",
+            text = stringRes(R.string.backup_and_restore__restore__select_archive_hint),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -458,9 +462,9 @@ private fun SharedTransitionScope.ActiveLayout(
                 )
                 Text(
                     text = when (state) {
-                        is RestoreScreenState.Ready -> "Ready"
-                        is RestoreScreenState.Error -> "Failed"
-                        else -> "Reading backup…"
+                        is RestoreScreenState.Ready -> stringRes(R.string.backup_and_restore__restore__status_ready)
+                        is RestoreScreenState.Error -> stringRes(R.string.backup_and_restore__restore__status_failed)
+                        else -> stringRes(R.string.backup_and_restore__restore__status_reading)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -559,7 +563,7 @@ private fun ErrorColumn(
 ) {
     val errorText = when {
         state.restoreErrorId != null -> stringRes(state.restoreErrorId)
-        else -> state.restoreErrorMsg ?: "(no error message provided)"
+        else -> state.restoreErrorMsg ?: stringRes(R.string.backup_and_restore__restore__no_error_message)
     }
     SegmentedListColumn {
         val count = 1

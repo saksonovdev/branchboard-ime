@@ -32,13 +32,13 @@ npx --yes @fission-ai/openspec@2.3.0 validate --all
 ### Localization and subtypes
 
 - [ ] Implement or hide subtype management: add, edit, delete, list and select subtypes in settings (`SubtypeEditorScreen` and `LocalizationScreen` are currently incomplete).
-- [ ] Implement or hide language-pack management (`LanguagePackManagerScreen` is currently empty).
-- [ ] Replace hardcoded user-facing strings in restore/settings screens with Android resources and fallback-safe translations.
+- [x] Hide the unfinished language-pack manager entry from localization settings until the manager is implemented; verify no UI entry navigates to the empty screen.
+- [ ] Replace hardcoded user-facing strings in restore/settings screens with Android resources and fallback-safe translations. Restore screen is done; remaining settings screens still need an audit.
 
 ### Core input and privacy
 
-- [ ] Implement subtype picker, previous-subtype and next-subtype actions in the active input controller (`ImeController` currently has no-op actions).
-- [ ] Make incognito mode stop learning/persistence end to end (`NlpManager` currently passes `isPrivateSession = false`).
+- [ ] Subtype picker, previous-subtype and next-subtype actions are implemented in the active input controller; device/UI verification is pending.
+- [ ] Incognito state is wired into NLP providers and clipboard suggestions; regression coverage and device verification are pending.
 - [ ] Finish clipboard integration in the active input path and verify clipboard privacy settings.
 - [ ] Verify typing/editing/submission/rotation on plain, multiline and web fields; verify gesture/pointer behavior beyond phone portrait.
 - [ ] Verify and automate the no-`INTERNET`-permission and offline-only guarantee.

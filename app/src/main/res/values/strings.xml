@@ -684,6 +684,12 @@
     <string name="backup_and_restore__restore__mode_erase_and_overwrite">Erase and overwrite current data</string>
     <string name="backup_and_restore__restore__success">Successfully restored data!</string>
     <string name="backup_and_restore__restore__failure">Failed to restore data: {error_message}</string>
+    <string name="backup_and_restore__restore__select_archive_hint">Select a .zip backup to preview what will be restored.</string>
+    <string name="backup_and_restore__restore__status_ready">Ready</string>
+    <string name="backup_and_restore__restore__status_failed">Failed</string>
+    <string name="backup_and_restore__restore__status_reading">Reading backup…</string>
+    <string name="backup_and_restore__restore__invalid_archive">Invalid archive: either backup_metadata.json is missing or file is not a ZIP archive. Details: {error_message}</string>
+    <string name="backup_and_restore__restore__no_error_message">No error message provided.</string>
 
     <!-- Crash Dialog strings -->
     <string name="crash_dialog__title" comment="Title of crash dialog">BranchBoard error report</string>
@@ -1103,6 +1109,7 @@
     <string name="enum__swipe_action__select_characters_precisely" comment="Enum value label">Select characters precisely</string>
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Select words precisely</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Show input method picker</string>
+    <string name="enum__swipe_action__show_subtype_picker" comment="Enum value label">Show subtype picker</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Switch to previous keyboard</string>
     <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Switch to previous subtype</string>
     <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Switch to next subtype</string>
